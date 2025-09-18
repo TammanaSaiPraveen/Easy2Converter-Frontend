@@ -1,0 +1,513 @@
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
+
+/* Tooltip base class used by ConverterTooltip */
+.fc-tooltip__content {
+  z-index: 50;
+  border-radius: 0.375rem;
+  border: 1px solid #e5e7eb;
+  background: #fff;
+  padding: 0.5rem 0.75rem;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  color: #111827;
+  font-size: 0.875rem;
+}
+
+/* --- File Converter Accordion styles --- */
+.fc-accordion__item {
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.fc-accordion__header {
+  display: flex;
+}
+
+.fc-accordion__trigger {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 0;
+  font-weight: 600;
+  transition: text-decoration-color 150ms ease;
+}
+.fc-accordion__trigger:hover {
+  text-decoration: underline;
+}
+
+.fc-accordion__chevron {
+  height: 1rem;
+  width: 1rem;
+  flex-shrink: 0;
+  transition: transform 200ms ease;
+}
+
+[data-state='open'] > .fc-accordion__chevron {
+  transform: rotate(180deg);
+}
+
+.fc-accordion__content {
+  overflow: hidden;
+  font-size: 0.9rem;
+}
+
+.fc-accordion__content-inner {
+  padding: 0 0 1rem 0;
+}
+
+/* --- File Converter Button styles --- */
+.fc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+  ring-offset: 0;
+}
+.fc-btn--size-default { height: 2.5rem; padding: 0.6rem 1.2rem; }
+.fc-btn--size-sm { height: 2.25rem; padding: 0.5rem 0.75rem; }
+.fc-btn--size-lg { height: 2.75rem; padding: 0.6rem 2rem; }
+.fc-btn--size-icon { height: 2.5rem; width: 2.5rem; padding: 0; }
+
+.fc-btn--default { background: linear-gradient(135deg, #6366f1, #8b5cf6); color: #fff; border: 1px solid rgba(99,102,241,0.35); box-shadow: 0 8px 18px rgba(99,102,241,0.25), inset 0 1px 0 rgba(255,255,255,0.15); }
+.fc-btn--default:hover { background: linear-gradient(135deg, #585cf0, #7c3aed); border-color: rgba(99,102,241,0.5); box-shadow: 0 10px 22px rgba(99,102,241,0.35), inset 0 1px 0 rgba(255,255,255,0.2); }
+.fc-btn { border-radius: 9999px; letter-spacing: 0.01em; }
+
+.fc-btn--destructive { background: #ef4444; color: white; }
+.fc-btn--destructive:hover { background: #dc2626; }
+
+.fc-btn--outline { background: transparent; color: inherit; border: 1px solid #e5e7eb; }
+.fc-btn--outline:hover { background: #f3f4f6; }
+
+.fc-btn--secondary { background: #111827; color: #e5e7eb; }
+.fc-btn--secondary:hover { background: #0f172a; }
+
+.fc-btn--ghost { background: transparent; color: inherit; }
+.fc-btn--ghost:hover { background: #f3f4f6; }
+
+.fc-btn--link { background: transparent; color: #646cff; text-decoration: underline; }
+
+/* --- File Converter Alert Dialog styles --- */
+.fc-alert__overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(0,0,0,0.8);
+}
+
+.fc-alert__content {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 50;
+  width: 100%;
+  max-width: 40rem;
+  display: grid;
+  gap: 1rem;
+  border: 1px solid #e5e7eb;
+  background: var(--fc-bg, #fff);
+  color: var(--fc-fg, #111827);
+  padding: 1.5rem;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+  border-radius: 0.5rem;
+}
+
+.fc-alert__header { display: flex; flex-direction: column; gap: 0.5rem; text-align: left; }
+.fc-alert__footer { display: flex; flex-direction: column-reverse; gap: 0.5rem; }
+@media (min-width: 640px) {
+  .fc-alert__footer { flex-direction: row; justify-content: flex-end; gap: 0.5rem; }
+}
+
+.fc-alert__title { font-size: 1.125rem; font-weight: 600; }
+.fc-alert__description { font-size: 0.9rem; color: #6b7280; }
+
+/* --- File Converter Avatar styles --- */
+.fc-avatar { position: relative; display: flex; height: 2.5rem; width: 2.5rem; overflow: hidden; border-radius: 9999px; }
+.fc-avatar__image { height: 100%; width: 100%; object-fit: cover; }
+.fc-avatar__fallback { display: flex; align-items: center; justify-content: center; background: #f3f4f6; color: #111827; }
+
+/* --- File Converter Badge styles --- */
+.fc-badge { display: inline-flex; align-items: center; border-radius: 9999px; border: 1px solid transparent; padding: 0.125rem 0.625rem; font-size: 0.75rem; font-weight: 600; }
+.fc-badge--default { background: #111827; color: #e5e7eb; }
+.fc-badge--secondary { background: #e5e7eb; color: #111827; }
+.fc-badge--destructive { background: #ef4444; color: white; }
+.fc-badge--outline { background: transparent; color: inherit; border-color: currentColor; }
+
+/* --- File Converter Breadcrumb styles --- */
+.fc-breadcrumb__list { display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem; color: #6b7280; font-size: 0.875rem; }
+.fc-breadcrumb__item { display: inline-flex; align-items: center; gap: 0.375rem; }
+.fc-breadcrumb__link { color: inherit; text-decoration: none; }
+.fc-breadcrumb__link:hover { color: #111827; }
+.fc-breadcrumb__page { color: #111827; }
+.fc-breadcrumb__separator { display: inline-flex; align-items: center; }
+.fc-breadcrumb__chevron { width: 0.875rem; height: 0.875rem; }
+.fc-breadcrumb__ellipsis { display: inline-flex; width: 2.25rem; height: 2.25rem; align-items: center; justify-content: center; }
+.fc-breadcrumb__more { width: 1rem; height: 1rem; }
+
+/* --- File Converter Inline Alert styles --- */
+.fc-inline-alert {
+  position: relative;
+  width: 100%;
+  border-radius: 0.5rem;
+  border: 1px solid #e5e7eb;
+  padding: 1rem;
+}
+.fc-inline-alert--default {
+  background: #ffffff;
+  color: #111827;
+}
+.fc-inline-alert--destructive {
+  background: #fff1f2;
+  border-color: rgba(239, 68, 68, 0.5);
+  color: #ef4444;
+}
+.fc-inline-alert__title {
+  margin: 0 0 0.25rem 0;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.fc-inline-alert__description {
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* --- File Converter Calendar styles --- */
+.fc-calendar { padding: 0.75rem; }
+.fc-calendar__months { display: flex; flex-direction: column; gap: 1rem; }
+@media (min-width: 640px) { .fc-calendar__months { flex-direction: row; gap: 1rem; } }
+.fc-calendar__month { display: grid; gap: 1rem; }
+.fc-calendar__caption { display: flex; justify-content: center; padding-top: 0.25rem; position: relative; align-items: center; }
+.fc-calendar__caption-label { font-size: 0.875rem; font-weight: 600; }
+.fc-calendar__nav { display: flex; align-items: center; gap: 0.25rem; }
+.fc-calendar__nav-prev { position: absolute; left: 0.25rem; }
+.fc-calendar__nav-next { position: absolute; right: 0.25rem; }
+.fc-calendar__table { width: 100%; border-collapse: collapse; }
+.fc-calendar__head-row { display: flex; }
+.fc-calendar__head-cell { width: 2.25rem; font-weight: 400; font-size: 0.8rem; color: #6b7280; border-radius: 0.375rem; }
+.fc-calendar__row { display: flex; width: 100%; margin-top: 0.5rem; }
+.fc-calendar__cell { height: 2.25rem; width: 2.25rem; text-align: center; font-size: 0.875rem; padding: 0; position: relative; }
+.fc-calendar__day-range-end { }
+.fc-calendar__day--selected { background: #646cff; color: #fff; }
+.fc-calendar__day--today { background: #f3f4f6; color: #111827; }
+.fc-calendar__day--outside { color: #6b7280; opacity: 0.5; }
+.fc-calendar__day--disabled { color: #6b7280; opacity: 0.5; }
+.fc-calendar__day--range-middle { background: #f3f4f6; color: #111827; }
+.fc-calendar__day--hidden { visibility: hidden; }
+
+/* --- File Converter Card styles --- */
+.fc-card { border-radius: 0.5rem; border: 1px solid #e5e7eb; background: var(--fc-bg, #fff); color: var(--fc-fg, #111827); box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+.fc-card__header { display: flex; flex-direction: column; gap: 0.375rem; padding: 1.5rem; }
+.fc-card__title { font-size: 1.5rem; font-weight: 600; line-height: 1.2; }
+.fc-card__description { font-size: 0.875rem; color: #6b7280; }
+.fc-card__content { padding: 1.5rem; padding-top: 0; }
+.fc-card__footer { display: flex; align-items: center; padding: 1.5rem; padding-top: 0; }
+
+/* --- File Converter Carousel styles --- */
+.fc-carousel { position: relative; }
+.fc-carousel__track { display: flex; }
+.fc-carousel__track--x { margin-left: -1rem; }
+.fc-carousel__track--y { margin-top: -1rem; flex-direction: column; }
+.fc-carousel__item { min-width: 0; flex-shrink: 0; flex-grow: 0; flex-basis: 100%; }
+.fc-carousel__prev, .fc-carousel__next { position: absolute; height: 2rem; width: 2rem; border-radius: 9999px; }
+.fc-carousel__prev { left: -3rem; top: 50%; transform: translateY(-50%); }
+.fc-carousel__next { right: -3rem; top: 50%; transform: translateY(-50%); }
+.fc-carousel__prev--y { top: -3rem; left: 50%; transform: translateX(-50%) rotate(90deg); }
+.fc-carousel__next--y { bottom: -3rem; left: 50%; transform: translateX(-50%) rotate(90deg); }
+
+/* --- File Converter Chart styles --- */
+.fc-chart { display: flex; aspect-ratio: 16 / 9; justify-content: center; font-size: 0.75rem; }
+.fc-chart__tooltip { min-width: 8rem; border-radius: 0.5rem; border: 1px solid rgba(0,0,0,0.1); background: #fff; padding: 0.375rem 0.625rem; box-shadow: 0 10px 25px rgba(0,0,0,0.15); }
+.fc-chart__tooltip-row { display: flex; width: 100%; flex-wrap: wrap; align-items: stretch; gap: 0.5rem; }
+.fc-chart__tooltip-indicator { border-radius: 2px; }
+.fc-chart__tooltip-indicator--dot { height: 0.625rem; width: 0.625rem; }
+.fc-chart__tooltip-indicator--line { width: 0.25rem; height: 1rem; }
+.fc-chart__tooltip-indicator--dashed { width: 0; border-width: 1.5px; border-style: dashed; background: transparent; }
+.fc-chart__tooltip-entry { display: flex; flex: 1; justify-content: space-between; }
+.fc-chart__legend { display: flex; align-items: center; justify-content: center; gap: 1rem; }
+.fc-chart__legend-item { display: flex; align-items: center; gap: 0.375rem; }
+.fc-chart__legend-swatch { height: 0.5rem; width: 0.5rem; border-radius: 2px; }
+
+/* --- File Converter Checkbox styles --- */
+.fc-checkbox { height: 1rem; width: 1rem; border: 1px solid #111827; border-radius: 0.25rem; display: inline-flex; align-items: center; justify-content: center; background: transparent; }
+.fc-checkbox[data-state="checked"] { background: #111827; color: #fff; }
+.fc-checkbox__indicator { display: flex; align-items: center; justify-content: center; color: currentColor; }
+
+/* --- File Converter Command/Dialog styles --- */
+.fc-dialog__overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 50; }
+.fc-dialog__content { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 50; width: min(640px, 92vw); background: #fff; color: #111827; border-radius: 0.5rem; box-shadow: 0 20px 40px rgba(0,0,0,0.2); overflow: hidden; }
+.fc-cmd { display: flex; height: 100%; width: 100%; flex-direction: column; background: #fff; color: #111827; }
+.fc-cmd__input-wrap { display: flex; align-items: center; border-bottom: 1px solid #e5e7eb; padding: 0 0.75rem; }
+.fc-cmd__search-icon { margin-right: 0.5rem; height: 1rem; width: 1rem; opacity: 0.5; }
+.fc-cmd__input { height: 2.75rem; width: 100%; background: transparent; border: 0; outline: none; font-size: 0.9rem; }
+.fc-cmd__list { max-height: 300px; overflow-y: auto; overflow-x: hidden; }
+.fc-cmd__empty { padding: 1.5rem 0; text-align: center; font-size: 0.875rem; }
+.fc-cmd__group { padding: 0.25rem; }
+.fc-cmd__separator { margin: 0.25rem 0; height: 1px; background: #e5e7eb; }
+.fc-cmd__item { position: relative; display: flex; align-items: center; border-radius: 0.25rem; padding: 0.375rem 0.5rem; font-size: 0.875rem; }
+.fc-cmd__shortcut { margin-left: auto; font-size: 0.75rem; letter-spacing: 0.08em; color: #6b7280; }
+
+/* --- File Converter Context Menu styles --- */
+.fc-cm__content, .fc-cm__subcontent { z-index: 50; min-width: 8rem; overflow: hidden; border-radius: 0.375rem; border: 1px solid #e5e7eb; background: #fff; padding: 0.25rem; box-shadow: 0 10px 25px rgba(0,0,0,0.15); }
+.fc-cm__item, .fc-cm__subtrigger { display: flex; align-items: center; gap: 0.5rem; border-radius: 0.25rem; padding: 0.375rem 0.5rem; font-size: 0.875rem; }
+.fc-cm__item:focus, .fc-cm__subtrigger[data-state='open'] { background: #f3f4f6; color: #111827; outline: none; }
+.fc-cm__label { padding: 0.375rem 0.5rem; font-weight: 600; }
+.fc-cm__separator { margin: 0.25rem -0.25rem; height: 1px; background: #e5e7eb; }
+.fc-cm__shortcut { margin-left: auto; font-size: 0.75rem; letter-spacing: 0.08em; color: #6b7280; }
+.fc-cm__indicator-wrap { position: absolute; left: 0.5rem; display: flex; align-items: center; justify-content: center; height: 0.875rem; width: 0.875rem; }
+
+/* --- File Converter Dialog styles --- */
+.fc-dialog__header { display: flex; flex-direction: column; gap: 0.5rem; text-align: left; }
+.fc-dialog__footer { display: flex; flex-direction: column-reverse; gap: 0.5rem; }
+@media (min-width: 640px) { .fc-dialog__footer { flex-direction: row; justify-content: flex-end; } }
+.fc-dialog__title { font-size: 1.125rem; font-weight: 600; line-height: 1.2; }
+.fc-dialog__description { font-size: 0.9rem; color: #6b7280; }
+.fc-dialog__close { position: absolute; right: 1rem; top: 1rem; border-radius: 0.25rem; opacity: 0.7; transition: opacity 0.2s; }
+.fc-dialog__close:hover { opacity: 1; }
+
+/* --- File Converter Drawer styles --- */
+.fc-drawer__overlay { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,0.8); }
+.fc-drawer__content { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: flex; flex-direction: column; background: #fff; border-top-left-radius: 10px; border-top-right-radius: 10px; border: 1px solid #e5e7eb; max-height: 85vh; }
+.fc-drawer__handle { margin: 0.5rem auto 0; height: 0.5rem; width: 100px; border-radius: 9999px; background: #e5e7eb; }
+.fc-drawer__header { display: grid; gap: 0.375rem; padding: 1rem; text-align: left; }
+.fc-drawer__footer { margin-top: auto; display: flex; flex-direction: column; gap: 0.5rem; padding: 1rem; }
+.fc-drawer__title { font-size: 1.125rem; font-weight: 600; }
+.fc-drawer__description { font-size: 0.9rem; color: #6b7280; }
+
+/* --- File Converter Dropdown Menu styles --- */
+.fc-dd__content, .fc-dd__subcontent { z-index: 50; min-width: 8rem; overflow: hidden; border-radius: 0.375rem; border: 1px solid #e5e7eb; background: #fff; padding: 0.25rem; box-shadow: 0 10px 25px rgba(0,0,0,0.15); }
+.fc-dd__item, .fc-dd__subtrigger { display: flex; align-items: center; gap: 0.5rem; border-radius: 0.25rem; padding: 0.375rem 0.5rem; font-size: 0.875rem; }
+.fc-dd__item:focus, .fc-dd__subtrigger[data-state='open'] { background: #f3f4f6; color: #111827; outline: none; }
+.fc-dd__label { padding: 0.375rem 0.5rem; font-weight: 600; }
+.fc-dd__separator { margin: 0.25rem -0.25rem; height: 1px; background: #e5e7eb; }
+.fc-dd__shortcut { margin-left: auto; font-size: 0.75rem; letter-spacing: 0.08em; color: #6b7280; }
+.fc-dd__indicator-wrap { position: absolute; left: 0.5rem; display: flex; align-items: center; justify-content: center; height: 0.875rem; width: 0.875rem; }
+
+/* --- File Converter Form styles --- */
+.fc-form__item { display: block; }
+.fc-form__label--error { color: #ef4444; }
+.fc-form__description { font-size: 0.9rem; color: #6b7280; }
+.fc-form__message { font-size: 0.9rem; font-weight: 600; color: #ef4444; }
+
+/* --- File Converter Hover Card styles --- */
+.fc-hc__content { z-index: 50; width: 16rem; border-radius: 0.375rem; border: 1px solid #e5e7eb; background: #fff; padding: 1rem; box-shadow: 0 10px 25px rgba(0,0,0,0.15); }
+
+/* --- File Converter Input styles --- */
+.fc-input { display: flex; height: 2.5rem; width: 100%; border-radius: 0.5rem; border: 1px solid #e5e7eb; background: #fff; padding: 0.5rem 0.75rem; font-size: 1rem; }
+.fc-label { font-size: 0.875rem; font-weight: 600; }
+
+/* --- File Converter OTP styles --- */
+.fc-otp { display: flex; align-items: center; gap: 0.5rem; }
+.fc-otp__group { display: flex; align-items: center; }
+.fc-otp__slot { position: relative; display: flex; height: 2.5rem; width: 2.5rem; align-items: center; justify-content: center; border: 1px solid #e5e7eb; border-right-width: 1px; font-size: 0.875rem; }
+.fc-otp__slot:first-child { border-top-left-radius: 0.375rem; border-bottom-left-radius: 0.375rem; }
+.fc-otp__slot:last-child { border-top-right-radius: 0.375rem; border-bottom-right-radius: 0.375rem; }
+.fc-otp__slot--active { outline: 2px solid #646cff; outline-offset: 2px; }
+.fc-otp__caret-wrap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.fc-otp__caret { height: 1rem; width: 1px; background: #111827; animation: fc-caret-blink 1s step-end infinite; }
+@keyframes fc-caret-blink { 50% { opacity: 0; } }
+
+/* --- File Converter Menubar styles --- */
+.fc-menubar { display: flex; height: 2.5rem; align-items: center; gap: 0.25rem; border-radius: 0.5rem; border: 1px solid #e5e7eb; background: #fff; padding: 0.25rem; }
+.fc-menubar__trigger { display: flex; align-items: center; border-radius: 0.25rem; padding: 0.375rem 0.75rem; font-size: 0.875rem; font-weight: 600; }
+.fc-menubar__trigger[data-state='open'], .fc-menubar__item:focus { background: #f3f4f6; color: #111827; }
+.fc-menubar__subcontent, .fc-menubar__content { z-index: 50; min-width: 12rem; overflow: hidden; border-radius: 0.375rem; border: 1px solid #e5e7eb; background: #fff; padding: 0.25rem; box-shadow: 0 10px 25px rgba(0,0,0,0.15); }
+.fc-menubar__item, .fc-menubar__subtrigger { display: flex; align-items: center; gap: 0.5rem; border-radius: 0.25rem; padding: 0.375rem 0.5rem; font-size: 0.875rem; }
+.fc-menubar__label { padding: 0.375rem 0.5rem; font-weight: 600; }
+.fc-menubar__separator { margin: 0.25rem -0.25rem; height: 1px; background: #e5e7eb; }
+.fc-menubar__shortcut { margin-left: auto; font-size: 0.75rem; letter-spacing: 0.08em; color: #6b7280; }
+.fc-menubar__indicator-wrap { position: absolute; left: 0.5rem; display: flex; align-items: center; justify-content: center; height: 0.875rem; width: 0.875rem; }
+
+/* --- File Converter Conversion UI helpers --- */
+.fc-gradient-primary { background: linear-gradient(135deg, #646cff, #7c3aed); }
+.fc-text-muted { color: #6b7280; }
+.fc-convert__panel { padding: 1.5rem; box-shadow: 0 10px 25px rgba(0,0,0,0.08); border: 1px solid #e5e7eb; border-radius: 0.5rem; }
+.fc-convert__header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+.fc-convert__icon { height: 1.25rem; width: 1.25rem; }
+.fc-convert__icon--spin { color: #646cff; animation: fc-spin 1s linear infinite; }
+.fc-convert__icon--success { color: #10b981; }
+.fc-convert__title { font-weight: 600; }
+.fc-convert__subtitle { font-size: 0.875rem; color: #6b7280; }
+.fc-convert__progress-text { font-size: 0.75rem; color: #6b7280; text-align: right; }
+@keyframes fc-spin { to { transform: rotate(360deg); } }
+
+.fc-upload__dropzone { position: relative; border: 2px dashed #e5e7eb; border-radius: 0.5rem; padding: 2rem; text-align: center; transition: transform 0.3s, background 0.3s, border-color 0.3s; background: #fff; box-shadow: 0 10px 25px rgba(0,0,0,0.05); cursor: pointer; }
+.fc-upload__dropzone--active { border-color: #646cff; background: rgba(100,108,255,0.05); transform: scale(1.02); }
+
+/* --- File Converter Navigation Menu styles --- */
+.fc-nav { position: relative; z-index: 10; display: flex; max-width: max-content; flex: 1; align-items: center; justify-content: center; }
+.fc-nav__list { display: flex; flex: 1; list-style: none; align-items: center; justify-content: center; gap: 0.25rem; }
+.fc-nav__trigger { display: inline-flex; height: 2.5rem; align-items: center; justify-content: center; border-radius: 0.5rem; background: #fff; padding: 0 1rem; font-size: 0.875rem; font-weight: 600; }
+.fc-nav__trigger:hover, .fc-nav__trigger[data-state='open'] { background: #f3f4f6; }
+.fc-nav__chevron { position: relative; top: 1px; margin-left: 0.25rem; height: 0.75rem; width: 0.75rem; transition: transform 0.2s; }
+.fc-nav__trigger[data-state='open'] .fc-nav__chevron { transform: rotate(180deg); }
+.fc-nav__content { left: 0; top: 0; width: 100%; }
+.fc-nav__viewport-wrap { position: absolute; left: 0; top: 100%; display: flex; justify-content: center; width: 100%; }
+.fc-nav__viewport { position: relative; margin-top: 0.375rem; height: var(--radix-navigation-menu-viewport-height); width: 100%; overflow: hidden; border-radius: 0.375rem; border: 1px solid #e5e7eb; background: #fff; box-shadow: 0 10px 25px rgba(0,0,0,0.15); }
+.fc-nav__indicator { top: 100%; z-index: 1; display: flex; height: 0.375rem; align-items: end; justify-content: center; overflow: hidden; }
+.fc-nav__indicator-tip { position: relative; top: 60%; height: 0.5rem; width: 0.5rem; transform: rotate(45deg); border-top-left-radius: 0.125rem; background: #e5e7eb; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+
+/* --- File Converter Pagination styles --- */
+.fc-pagination { margin: 0 auto; display: flex; width: 100%; justify-content: center; }
+.fc-pagination__list { display: flex; flex-direction: row; align-items: center; gap: 0.25rem; }
+.fc-pagination__item { }
+.fc-pagination__ellipsis { display: flex; height: 2.25rem; width: 2.25rem; align-items: center; justify-content: center; }
+
+/* --- File Converter Popover styles --- */
+.fc-popover__content { z-index: 50; width: 18rem; border-radius: 0.375rem; border: 1px solid #e5e7eb; background: #fff; padding: 1rem; box-shadow: 0 10px 25px rgba(0,0,0,0.15); }
+
+/* --- File Converter Progress styles --- */
+.fc-progress { position: relative; height: 1rem; width: 100%; overflow: hidden; border-radius: 9999px; background: #e5e7eb; }
+.fc-progress__indicator { height: 100%; width: 100%; background: #646cff; transition: transform 0.2s; }
+
+/* --- File Converter Radio Group styles --- */
+.fc-rg { display: grid; gap: 0.5rem; }
+.fc-rg__item { aspect-ratio: 1 / 1; height: 1rem; width: 1rem; border-radius: 9999px; border: 1px solid #111827; color: #111827; display: inline-flex; align-items: center; justify-content: center; }
+.fc-rg__indicator { display: flex; align-items: center; justify-content: center; }
+
+/* --- File Converter Resizable styles --- */
+.fc-resizable__group { display: flex; height: 100%; width: 100%; }
+.fc-resizable__handle { position: relative; display: flex; width: 1px; align-items: center; justify-content: center; background: #e5e7eb; }
+.fc-resizable__handle-grip { z-index: 10; display: flex; height: 1rem; width: 0.75rem; align-items: center; justify-content: center; border-radius: 0.25rem; border: 1px solid #e5e7eb; background: #e5e7eb; }
+
+/* --- File Converter Scroll Area styles --- */
+.fc-scroll { position: relative; overflow: hidden; }
+.fc-scroll__viewport { height: 100%; width: 100%; border-radius: inherit; }
+.fc-scroll__bar { display: flex; touch-action: none; user-select: none; transition: background 0.2s; }
+.fc-scroll__bar--y { height: 100%; width: 0.625rem; border-left: 1px solid transparent; padding: 1px; }
+.fc-scroll__bar--x { height: 0.625rem; flex-direction: column; border-top: 1px solid transparent; padding: 1px; }
+.fc-scroll__thumb { position: relative; flex: 1; border-radius: 9999px; background: #e5e7eb; }
+
+/* --- File Converter Select styles --- */
+.fc-select__trigger { display: flex; height: 2.5rem; width: 100%; align-items: center; justify-content: space-between; border-radius: 0.5rem; border: 1px solid #e5e7eb; background: #fff; padding: 0.5rem 0.75rem; font-size: 0.875rem; }
+.fc-select__scroll-btn { display: flex; align-items: center; justify-content: center; padding: 0.25rem 0; }
+.fc-select__content { z-index: 50; max-height: 24rem; min-width: 8rem; overflow: hidden; border-radius: 0.375rem; border: 1px solid #e5e7eb; background: #fff; box-shadow: 0 10px 25px rgba(0,0,0,0.15); }
+.fc-select__content--popper { transform: translateY(0.25rem); }
+.fc-select__viewport { padding: 0.25rem; }
+.fc-select__viewport--popper { height: var(--radix-select-trigger-height); width: 100%; min-width: var(--radix-select-trigger-width); }
+.fc-select__label { padding: 0.375rem 0.5rem 0.375rem 2rem; font-size: 0.875rem; font-weight: 600; }
+.fc-select__item { position: relative; display: flex; width: 100%; align-items: center; border-radius: 0.25rem; padding: 0.375rem 0.5rem 0.375rem 2rem; font-size: 0.875rem; }
+.fc-select__item:focus { background: #f3f4f6; color: #111827; outline: none; }
+.fc-select__separator { margin: 0.25rem -0.25rem; height: 1px; background: #e5e7eb; }
+.fc-select__indicator-wrap { position: absolute; left: 0.5rem; display: flex; align-items: center; justify-content: center; height: 0.875rem; width: 0.875rem; }
+
+/* --- File Converter Separator styles --- */
+.fc-separator { background: #e5e7eb; flex-shrink: 0; }
+.fc-separator--h { height: 1px; width: 100%; }
+.fc-separator--v { height: 100%; width: 1px; }
+
+/* --- File Converter Sheet styles --- */
+.fc-sheet__overlay { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,0.8); }
+.fc-sheet__content { position: fixed; z-index: 50; background: #fff; padding: 1.5rem; box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+.fc-sheet__content--right { inset: 0 0 0 auto; width: 75%; max-width: 24rem; border-left: 1px solid #e5e7eb; height: 100%; }
+.fc-sheet__content--left { inset: 0 auto 0 0; width: 75%; max-width: 24rem; border-right: 1px solid #e5e7eb; height: 100%; }
+.fc-sheet__content--top { inset: 0 0 auto 0; height: 40%; border-bottom: 1px solid #e5e7eb; width: 100%; }
+.fc-sheet__content--bottom { inset: auto 0 0 0; height: 40%; border-top: 1px solid #e5e7eb; width: 100%; }
+
+/* --- File Converter Sidebar styles --- */
+.fc-sidebar__wrapper { display: flex; min-height: 100svh; width: 100%; }
+.fc-sidebar { position: fixed; inset-y: 0; width: 16rem; transition: transform 0.2s linear; background: #fff; color: #111827; border-right: 1px solid #e5e7eb; }
+.fc-sidebar--right { right: 0; left: auto; border-right: 0; border-left: 1px solid #e5e7eb; }
+.fc-sidebar--left { left: 0; }
+.fc-sidebar[data-open='false'].fc-sidebar--left { transform: translateX(-100%); }
+.fc-sidebar[data-open='false'].fc-sidebar--right { transform: translateX(100%); }
+.fc-sidebar__inner { display: flex; height: 100%; width: 100%; flex-direction: column; }
+.fc-sidebar__inset { position: relative; flex: 1; margin-left: 16rem; }
+.fc-sidebar--right ~ .fc-sidebar__inset { margin-left: 0; margin-right: 16rem; }
+
+/* --- File Converter Skeleton styles --- */
+.fc-skeleton { animation: fc-pulse 1.5s ease-in-out infinite; border-radius: 0.375rem; background: #e5e7eb; }
+@keyframes fc-pulse { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
+
+/* --- File Converter Slider styles --- */
+.fc-slider { position: relative; display: flex; width: 100%; touch-action: none; user-select: none; align-items: center; }
+.fc-slider__track { position: relative; height: 0.5rem; width: 100%; overflow: hidden; border-radius: 9999px; background: #e5e7eb; }
+.fc-slider__range { position: absolute; height: 100%; background: #646cff; }
+.fc-slider__thumb { display: block; height: 1.25rem; width: 1.25rem; border-radius: 9999px; border: 2px solid #646cff; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,0.1); }
+
+/* --- File Converter Toaster (Sonner) styles --- */
+.fc-toast { border: 1px solid #e5e7eb; background: #fff; color: #111827; box-shadow: 0 10px 25px rgba(0,0,0,0.15); }
+.fc-toast__description { color: #6b7280; }
+.fc-toast__action { background: #646cff; color: #fff; }
+.fc-toast__cancel { background: #f3f4f6; color: #6b7280; }
+
+/* --- File Converter Switch styles --- */
+.fc-switch { display: inline-flex; height: 1.5rem; width: 2.75rem; align-items: center; border-radius: 9999px; border: 2px solid transparent; background: #e5e7eb; }
+.fc-switch[data-state="checked"] { background: #646cff; }
+.fc-switch__thumb { pointer-events: none; height: 1.25rem; width: 1.25rem; border-radius: 9999px; background: #fff; transform: translateX(0); transition: transform 0.2s; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+.fc-switch[data-state="checked"] .fc-switch__thumb { transform: translateX(1.25rem); }
+
+/* --- File Converter Table styles --- */
+.fc-table { width: 100%; caption-side: bottom; font-size: 0.875rem; }
+.fc-table__header tr { border-bottom: 1px solid #e5e7eb; }
+.fc-table__body tr:last-child { border-bottom: 0; }
+.fc-table__footer { border-top: 1px solid #f3f4f6; background: #f9fafb; font-weight: 600; }
+.fc-table__row { border-bottom: 1px solid #e5e7eb; transition: background 0.2s; }
+.fc-table__row:hover { background: #f9fafb; }
+.fc-table__head { height: 3rem; padding: 0 1rem; text-align: left; vertical-align: middle; font-weight: 600; color: #6b7280; }
+.fc-table__cell { padding: 1rem; vertical-align: middle; }
+.fc-table__caption { margin-top: 1rem; font-size: 0.875rem; color: #6b7280; }
+
+/* --- File Converter Tabs styles --- */
+.fc-tabs__list { display: inline-flex; height: 2.5rem; align-items: center; justify-content: center; border-radius: 0.5rem; background: #f3f4f6; padding: 0.25rem; color: #6b7280; }
+.fc-tabs__trigger { display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; border-radius: 0.25rem; padding: 0.375rem 0.75rem; font-size: 0.875rem; font-weight: 600; }
+.fc-tabs__trigger[data-state="active"] { background: #fff; color: #111827; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+.fc-tabs__content { margin-top: 0.5rem; }
+
+/* --- File Converter Textarea styles --- */
+.fc-textarea { min-height: 80px; width: 100%; border-radius: 0.5rem; border: 1px solid #e5e7eb; background: #fff; padding: 0.5rem 0.75rem; font-size: 0.875rem; }
+
+/* --- File Converter Radix Toast styles --- */
+.fc-toast__viewport { position: fixed; top: 0; z-index: 100; display: flex; max-height: 100vh; width: 100%; flex-direction: column-reverse; padding: 1rem; }
+.fc-toast__root { pointer-events: auto; position: relative; display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 1rem; border-radius: 0.5rem; border: 1px solid #e5e7eb; padding: 1.5rem; padding-right: 2rem; background: #fff; box-shadow: 0 10px 25px rgba(0,0,0,0.15); }
+.fc-toast__close { position: absolute; right: 0.5rem; top: 0.5rem; border-radius: 0.25rem; padding: 0.25rem; color: rgba(17,24,39,0.5); opacity: 0; transition: opacity 0.2s; }
+.fc-toast__root:hover .fc-toast__close, .fc-toast__root:focus-within .fc-toast__close { opacity: 1; }
+.fc-toast__title { font-size: 0.875rem; font-weight: 600; }
+.fc-toast__description { font-size: 0.875rem; opacity: 0.9; }
+
+/* --- File Converter Toggle styles --- */
+.fc-toggle { display: inline-flex; align-items: center; justify-content: center; border-radius: 0.375rem; font-size: 0.875rem; font-weight: 600; padding: 0.375rem 0.75rem; }
+.fc-togglegroup { display: flex; align-items: center; justify-content: center; gap: 0.25rem; }
